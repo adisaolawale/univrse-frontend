@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* Universe design tokens.
+   Frost is the page, Paper is anything you read or type into, Midnight is the one dark surface (the orbit panel),
+   Ultramarine is the action colour, Sun is used rarely: a moving dot, a verified tick. */
+@theme {
+  --color-frost: #eef2f9;
+  --color-paper: #ffffff;
+  --color-ink: #0f1a3c;
+  --color-ink-soft: #55618a;
+  --color-ink-dim: #6a7599;
+  --color-line: #d8dfee;
+  --color-line-strong: #b9c3dd;
+  --color-brand: #3346f2;
+  --color-brand-deep: #2434d4;
+  --color-brand-tint: #e6e9fe;
+  --color-sun: #ffc21a;
+  --color-ok: #0f7a55;
+  --color-ok-tint: #e1f4ec;
+  --color-warn: #8a5a00;
+  --color-warn-tint: #fff3d6;
+  --color-bad: #c22f2f;
+  --color-bad-tint: #fde8e8;
+
+  --font-display: "Bricolage Grotesque Variable", "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    background: var(--color-frost);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  code, pre { font-family: var(--font-mono); }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--color-sun); color: var(--color-ink); }
+}
+
+/* Components live in a layer, so Tailwind utilities (px-3, text-sm...) can always adjust them. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.6rem;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-sm { padding: 0.45rem 0.8rem; font-size: 0.8125rem; border-radius: 0.5rem; }
+
+  .btn-primary { background: var(--color-brand); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--color-brand-deep); }
+
+  .btn-ghost { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line-strong); }
+  .btn-ghost:hover:not(:disabled) { border-color: var(--color-ink); }
+
+  .btn-danger { background: var(--color-paper); color: var(--color-bad); border-color: #efbcbc; }
+  .btn-danger:hover:not(:disabled) { background: var(--color-bad-tint); border-color: var(--color-bad); }
+
+  .btn-quiet { background: transparent; color: var(--color-ink-soft); }
+  .btn-quiet:hover:not(:disabled) { background: var(--color-paper); color: var(--color-ink); }
+
+  .card {
+    border-radius: 1rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.6rem;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-paper);
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem; /* 16px keeps iOS from zooming into the field */
+    color: var(--color-ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field::placeholder { color: var(--color-ink-dim); }
+  .field:hover { border-color: var(--color-ink-soft); }
+  .field:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 3px var(--color-brand-tint); }
+
+  .label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .hint { margin-top: 0.35rem; font-size: 0.8125rem; color: var(--color-ink-soft); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .badge-ok { background: var(--color-ok-tint); color: var(--color-ok); }
+  .badge-warn { background: var(--color-warn-tint); color: var(--color-warn); }
+  .badge-bad { background: var(--color-bad-tint); color: var(--color-bad); }
+  .badge-quiet { background: var(--color-brand-tint); color: var(--color-brand-deep); }
+
+  .alert {
+    border-radius: 0.6rem;
+    border: 1px solid;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .alert-error { background: var(--color-bad-tint); border-color: #f1c2c2; color: #8f2020; }
+  .alert-ok { background: var(--color-ok-tint); border-color: #b8e2d0; color: #0b5a3e; }
+  .alert-warn { background: var(--color-warn-tint); border-color: #f0d9a1; color: #6b4600; }
+  .alert-info { background: var(--color-brand-tint); border-color: #c9d0fb; color: #1e2bb0; }
+
+  .link { color: var(--color-brand-deep); font-weight: 600; text-underline-offset: 3px; }
+  .link:hover { text-decoration: underline; }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-ink-dim);
+    font-size: 0.875rem;
+  }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--color-line); }
+
+  .pre-box {
+    max-height: 18rem;
+    overflow: auto;
+    border-radius: 0.6rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-frost);
+    padding: 0.9rem 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--color-ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* Native <details>, styled to match */
+  .disclosure > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .disclosure > summary::-webkit-details-marker { display: none; }
+  .disclosure > summary .chev { transition: transform 0.2s; }
+  .disclosure[open] > summary .chev { transform: rotate(180deg); }
+}
+
+/* The orbit art turns slowly. Anyone who asked their device for less motion gets it standing still. */
+@keyframes orbit-turn { to { transform: rotate(360deg); } }
+.orbit-a, .orbit-b, .orbit-c { transform-origin: 240px 240px; }
+.orbit-a { animation: orbit-turn 70s linear infinite; }
+.orbit-b { animation: orbit-turn 110s linear infinite reverse; }
+.orbit-c { animation: orbit-turn 160s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-a, .orbit-b, .orbit-c { animation: none; }
+  .btn, .field { transition: none; }
+}
