@@ -17,7 +17,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
   const pathname = usePathname();
   const { data: session, refetch } = useSession();
   const signedIn = Boolean(session?.user);
-
+  // Always redirect to login if the current page is protected and the person is not signed in
   // Always read the current page inside the event handler, without re-subscribing on every navigation
   const pathRef = useRef(pathname);
   useEffect(() => {
