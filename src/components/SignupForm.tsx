@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { signUp } from "@/lib/auth-client";
 import { markSignedIn } from "@/lib/token-refresh";
+import { verificationCallbackUrl } from "@/lib/config";
 import { Spinner } from "./icons";
 import PasswordField from "./PasswordField";
 
@@ -27,6 +28,8 @@ export default function SignupForm() {
         name: name.trim(),
         email: email.trim(),
         password,
+        // After the link in the email is clicked, come back to THIS site, not a fixed one
+        callbackURL: verificationCallbackUrl(),
       });
 
       if (err) {

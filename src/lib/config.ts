@@ -10,3 +10,14 @@ export const REFRESH_EVERY_MS = (Number.isFinite(minutes) && minutes > 0 ? minut
 
 // Pages that need a signed-in person. Losing the session on one of these sends you to /login.
 export const PROTECTED_PATHS = ["/dashboard"];
+
+// Where the verification email's link should land after the server has verified the address: the server's own
+// "email verified" page. It also carries the site the person signed up from (?app=...), so that page can send them
+// back to THAT site's /login (localhost, Vercel, Netlify...) instead of one fixed address.
+// If your server's page lives at a different path, change it here.
+export const VERIFIED_PAGE_PATH = "/email-verified";
+
+export function verificationCallbackUrl(): string {
+  const app = typeof window !== "undefined" ? window.location.origin : APP_URL;
+  return `${API_URL}${VERIFIED_PAGE_PATH}?app=${encodeURIComponent(app)}`;
+}
